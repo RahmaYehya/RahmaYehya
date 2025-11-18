@@ -1,0 +1,477 @@
+/*
+  =====================================
+  General and Reset Styles (LTR)
+  =====================================
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #FFF; 
+    color: #000; 
+    transition: background-color 0.3s, color 0.3s;
+    direction: ltr; 
+    text-align: left;
+}
+
+body.no-scroll {
+    overflow: hidden; /* لمنع التمرير عند فتح القائمة الجانبية */
+}
+
+/* Color Variables */
+:root {
+    --color-primary: #000;     
+    --color-secondary: #FF0000; 
+    --color-background: #FFF; 
+    --padding-sides: 5%;
+}
+
+/* General Fonts and Links */
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
+/*
+  =====================================
+  Navbar (Header) Styles (LTR)
+  =====================================
+*/
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px var(--padding-sides);
+    background-color: var(--color-background);
+    border-bottom: 2px solid var(--color-secondary);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 900;
+    color: var(--color-primary);
+    letter-spacing: 1px;
+}
+
+/* هذا الكلاس سيتم إخفاؤه في الشاشات الصغيرة */
+.navbar nav {
+    /* التنسيق الافتراضي للشاشات الكبيرة */
+    display: block; 
+}
+
+.navbar nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.navbar nav ul li {
+    margin-right: 0; 
+    margin-left: 25px;
+    position: relative; 
+}
+
+.navbar nav ul li a {
+    font-weight: 600;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.navbar nav ul li a:hover, .navbar nav ul li a.active {
+    color: var(--color-secondary);
+    border-bottom: 2px solid var(--color-secondary);
+}
+
+.lang-toggle {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 5px 10px;
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+    border-radius: 4px;
+    margin-left: 20px; 
+}
+
+/* Dropdown Menu (LTR) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    padding: 12px 16px;
+    z-index: 1;
+    left: 0; 
+    text-align: left;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block; 
+}
+
+.dropdown-content a {
+    color: var(--color-primary) !important;
+    padding: 8px 0;
+    display: block;
+    text-align: left; 
+    font-weight: normal !important;
+}
+
+.dropdown-content a:hover {
+    color: var(--color-secondary) !important;
+}
+
+/* زر القائمة الجانبية (Hamburger Menu) - مخفي افتراضياً */
+#menu-toggle {
+    display: none; 
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    position: relative;
+    z-index: 1100; /* فوق القائمة الجانبية */
+}
+
+.bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-primary);
+    margin: 5px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+/* تحويل الأيقونة إلى (X) عند الفتح */
+#menu-toggle.open .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+#menu-toggle.open .bar:nth-child(2) {
+    opacity: 0;
+}
+
+#menu-toggle.open .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/*
+  =====================================
+  Mobile Sidebar Menu Styles
+  =====================================
+*/
+#mobile-menu {
+    position: fixed;
+    top: 0;
+    /* تحريك القائمة خارج الشاشة لليسار */
+    left: -300px; 
+    width: 280px;
+    height: 100%;
+    background-color: var(--color-background);
+    padding-top: 80px;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+    transition: left 0.3s ease-in-out;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+}
+
+/* إظهار القائمة الجانبية عند إضافة كلاس 'open' */
+#mobile-menu.open {
+    left: 0;
+}
+
+#mobile-menu ul {
+    list-style: none;
+    padding: 0 20px;
+}
+
+#mobile-menu ul li {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+#mobile-menu ul li a {
+    font-size: 1.1em;
+    font-weight: 600;
+    display: block;
+    color: var(--color-primary);
+}
+
+#mobile-menu ul li a:hover {
+    color: var(--color-secondary);
+}
+
+/* إضافة زر اللغة والتنقل إلى القائمة الجانبية */
+#mobile-menu .lang-toggle-mobile {
+    margin: 20px 20px 0;
+}
+
+/*
+  =====================================
+  General Buttons and Sections - (Unchanged)
+  =====================================
+*/
+.btn-primary {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+    border: 2px solid var(--color-secondary);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+}
+
+section {
+    padding: 80px var(--padding-sides);
+    min-height: calc(100vh - 70px); 
+}
+
+.hero-section {
+    background-color: var(--color-primary); 
+    color: var(--color-background); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: var(--color-secondary); 
+}
+
+.portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    text-align: left; 
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.item-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); 
+    color: var(--color-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.3s;
+    text-align: center; 
+}
+
+.portfolio-item:hover .item-overlay {
+    opacity: 1;
+}
+
+.item-overlay h4 {
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--color-secondary);
+    padding-bottom: 5px;
+}
+
+.about-section {
+    background-color: #F4F4F4; 
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-direction: row; 
+    text-align: left;
+}
+
+.profile-image img {
+    width: 300px; 
+    height: 300px;
+    object-fit: cover;
+    border: 5px solid var(--color-secondary); 
+}
+
+.contact-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    max-width: 900px;
+    margin: 0 auto;
+    flex-direction: row; 
+    text-align: left;
+}
+
+.contact-form {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-info {
+    flex: 1;
+    padding-top: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    direction: ltr; 
+    text-align: left;
+}
+
+.contact-form-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #ddd;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.contact-form-container button {
+    width: 100%;
+    font-size: 18px;
+}
+
+.contact-form .btn-primary {
+    align-self: flex-start;
+}
+
+/*
+  =====================================
+  Responsive Design (Media Queries) - (OPTIMIZED)
+  =====================================
+*/
+/* إخفاء شريط التنقل الأفقي وإظهار القائمة الجانبية (الشاشات الأصغر من 992 بكسل) */
+@media (max-width: 992px) {
+    /* إخفاء قائمة التنقل الأفقية في الشاشات الصغيرة */
+    .navbar nav {
+        display: none;
+    }
+    
+    /* إظهار زر القائمة الجانبية (Hamburger) */
+    #menu-toggle {
+        display: block;
+        margin-left: 20px;
+    }
+
+    /* دمج زر اللغة في الـ Navbar على الشاشات الصغيرة بجانب زر الهامبرغر */
+    .lang-toggle {
+        margin-left: auto; /* يدفع الزر إلى أقصى اليمين */
+        order: 1; /* يضمن وضعه بجانب الهامبرغر */
+    }
+
+    .navbar {
+        /* ترتيب العناصر: Logo ثم زر اللغة ثم زر القائمة */
+        justify-content: flex-start; 
+        align-items: center;
+    }
+
+    /* ترتيب العناصر داخل الـ Navbar */
+    .logo {
+        margin-right: auto; 
+    }
+
+    /* باقي تنسيقات الشاشات الصغيرة (كما كانت) */
+    :root {
+        --padding-sides: 3%;
+    }
+
+    .about-container,
+    .contact-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-image img {
+        width: 200px; 
+        height: 200px;
+        margin: 0 auto 20px; 
+    }
+
+    .contact-form .btn-primary {
+        align-self: center; 
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    }
+}
+
+/* شاشات الهواتف الذكية (Mobile - Max 768px) */
+@media (max-width: 768px) {
+    :root {
+        --padding-sides: 5%;
+    }
+    
+    section {
+        padding: 50px var(--padding-sides);
+        min-height: auto;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+}
+
+/* شاشات صغيرة جداً (Small Mobile - Max 480px) */
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.8em;
+    }
+    .btn-primary {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+}
+.item img{
+    width: 200px;
+    height: auto;
+}
